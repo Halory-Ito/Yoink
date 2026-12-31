@@ -1,0 +1,24 @@
+id = "kuaishou"
+name = "快手"
+command = "python"
+args = ["main.py"]
+domains = ["kuaishou.com", "v.kuaishou.com", "gifshow.com", "chenzhongtech.com"]
+cookie_domains = [".kuaishou.com", ".gifshow.com", ".chenzhongtech.com"]
+capabilities = ["inspect", "download", "account", "collection"]
+priority = 20
+
+[[presets]]
+id = "liked"
+label = "我的喜欢"
+url = "https://www.kuaishou.com/liked"
+
+[[presets]]
+id = "collected"
+label = "我的收藏"
+url = "https://www.kuaishou.com/collected"
+
+[[presets]]
+id = "profile"
+label = "主页作品"
+url = "https://www.kuaishou.com/profile/{handle}"
+requires_handle = true

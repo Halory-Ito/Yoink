@@ -1,0 +1,26 @@
+id = "xiaohongshu"
+name = "小红书"
+command = "python"
+args = ["main.py"]
+domains = ["xiaohongshu.com", "xhslink.com"]
+cookie_domains = [".xiaohongshu.com"]
+capabilities = ["inspect", "download", "account", "collection"]
+priority = 20
+
+[[presets]]
+id = "collected"
+label = "我的收藏"
+url = "https://www.xiaohongshu.com/user/profile/{handle}?tab=collect"
+requires_handle = true
+
+[[presets]]
+id = "liked"
+label = "我的点赞"
+url = "https://www.xiaohongshu.com/user/profile/{handle}?tab=like"
+requires_handle = true
+
+[[presets]]
+id = "posted"
+label = "主页笔记"
+url = "https://www.xiaohongshu.com/user/profile/{handle}"
+requires_handle = true

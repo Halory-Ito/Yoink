@@ -1,0 +1,20 @@
+id = "github"
+name = "GitHub"
+command = "python"
+args = ["main.py"]
+domains = ["github.com", "gist.github.com", "raw.githubusercontent.com"]
+cookie_domains = [".github.com"]
+capabilities = ["inspect", "download", "account", "collection"]
+priority = 20
+
+[[presets]]
+id = "stars"
+label = "已 Star 仓库"
+url = "https://github.com/{handle}?tab=stars"
+requires_handle = true
+
+[[presets]]
+id = "repos"
+label = "个人仓库"
+url = "https://github.com/{handle}?tab=repositories"
+requires_handle = true

@@ -1,0 +1,8 @@
+id = "spotify"
+name = "Spotify"
+command = "python"
+args = ["main.py"]
+domains = ["open.spotify.com"]
+cookie_domains = [".spotify.com"]
+capabilities = ["inspect", "download", "collection"]
+priority = 20

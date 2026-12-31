@@ -1,0 +1,14 @@
+id = "threads"
+name = "Threads"
+command = "python"
+args = ["main.py"]
+domains = ["threads.net", "threads.com"]
+cookie_domains = [".threads.net", ".threads.com", ".instagram.com"]
+capabilities = ["inspect", "download", "account", "collection"]
+priority = 20
+
+[[presets]]
+id = "profile"
+label = "主页帖子"
+url = "https://www.threads.com/@{handle}"
+requires_handle = true

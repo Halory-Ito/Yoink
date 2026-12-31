@@ -1,0 +1,7 @@
+id = "web-media"
+name = "网页媒体嗅探"
+command = "python"
+args = ["main.py"]
+domains = ["mp.weixin.qq.com", "zhuanlan.zhihu.com", "zhihu.com"]
+capabilities = ["inspect", "download"]
+priority = 15
