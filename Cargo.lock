@@ -1882,7 +1882,7 @@ checksum = "3ad82d2a33cdc9674dc7465672f271e096168fcdbe0f799d9e6db8c5892679dc"
 
 [[package]]
 name = "yoink-cli"
-version = "0.1.0-dev"
+version = "0.1.0"
 dependencies = [
  "anyhow",
  "clap",
@@ -1901,14 +1901,14 @@ dependencies = [
 
 [[package]]
 name = "yoink-core"
-version = "0.1.0-dev"
+version = "0.1.0"
 dependencies = [
  "serde",
 ]
 
 [[package]]
 name = "yoink-download"
-version = "0.1.0-dev"
+version = "0.1.0"
 dependencies = [
  "anyhow",
  "percent-encoding",
@@ -1921,7 +1921,7 @@ dependencies = [
 
 [[package]]
 name = "yoink-engine"
-version = "0.1.0-dev"
+version = "0.1.0"
 dependencies = [
  "anyhow",
  "rusqlite",
@@ -1938,7 +1938,7 @@ dependencies = [
 
 [[package]]
 name = "yoink-plugin"
-version = "0.1.0-dev"
+version = "0.1.0"
 dependencies = [
  "anyhow",
  "serde",
@@ -1952,7 +1952,7 @@ dependencies = [
 
 [[package]]
 name = "yoink-server"
-version = "0.1.0-dev"
+version = "0.1.0"
 dependencies = [
  "anyhow",
  "axum",

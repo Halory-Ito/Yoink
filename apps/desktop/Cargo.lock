@@ -4771,7 +4771,7 @@ dependencies = [
 
 [[package]]
 name = "yoink-core"
-version = "0.1.0-dev"
+version = "0.1.0"
 dependencies = [
  "serde",
 ]
@@ -4791,7 +4791,7 @@ dependencies = [
 
 [[package]]
 name = "yoink-download"
-version = "0.1.0-dev"
+version = "0.1.0"
 dependencies = [
  "anyhow",
  "percent-encoding",
@@ -4804,7 +4804,7 @@ dependencies = [
 
 [[package]]
 name = "yoink-engine"
-version = "0.1.0-dev"
+version = "0.1.0"
 dependencies = [
  "anyhow",
  "rusqlite",
@@ -4820,7 +4820,7 @@ dependencies = [
 
 [[package]]
 name = "yoink-plugin"
-version = "0.1.0-dev"
+version = "0.1.0"
 dependencies = [
  "anyhow",
  "serde",
@@ -4833,7 +4833,7 @@ dependencies = [
 
 [[package]]
 name = "yoink-server"
-version = "0.1.0-dev"
+version = "0.1.0"
 dependencies = [
  "anyhow",
  "axum",
