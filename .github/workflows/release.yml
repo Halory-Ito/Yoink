@@ -35,7 +35,7 @@ jobs:
         with:
           fetch-depth: 0
           fetch-tags: true
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Detect version update and generate release notes
@@ -57,7 +57,7 @@ jobs:
           python scripts/release-meta.py "${args[@]}"
       - name: Upload release notes
         if: steps.meta.outputs.should_release == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: release-notes
           path: release-notes.md
@@ -75,7 +75,7 @@ jobs:
           run-install: false
       - run: vp install --frozen-lockfile
       - run: vp run build
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: web-dist
           path: apps/web/dist
@@ -103,7 +103,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v6
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
           name: web-dist
           path: apps/web/dist
@@ -129,7 +129,7 @@ jobs:
         run: |
           New-Item -ItemType Directory -Force -Path release-out | Out-Null
           Compress-Archive -Path "target/release/$env:BIN" -DestinationPath "release-out/yoink-$env:VERSION-$env:TARGET.zip" -Force
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: asset-cli-${{ matrix.target }}
           path: release-out/*
@@ -157,7 +157,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v6
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
           name: web-dist
           path: apps/web/dist
@@ -196,7 +196,7 @@ jobs:
         run: |
           New-Item -ItemType Directory -Force -Path release-out | Out-Null
           Compress-Archive -Path "apps/desktop/target/release/$env:BIN" -DestinationPath "release-out/yoink-desktop-$env:VERSION-$env:TARGET.zip" -Force
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: asset-desktop-${{ matrix.target }}
           path: release-out/*
@@ -208,7 +208,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Package browser extension and bundled plugins
@@ -237,7 +237,7 @@ jobs:
                   info.external_attr = 0o644 << 16
                   zf.writestr(info, path.read_bytes())
           PY
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: asset-extras
           path: release-out/*
@@ -251,11 +251,11 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v6
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
           name: release-notes
           path: notes
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
           pattern: asset-*
           path: release-assets

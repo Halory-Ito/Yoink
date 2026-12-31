@@ -3,8 +3,7 @@ fn main() {
     let root = PathBuf::from("../../apps/web/dist");
     println!("cargo:rerun-if-changed=../../apps/web/dist");
     println!("cargo:rerun-if-changed=../../apps/web/dist/assets");
-    let mut code =
-        String::from("fn web(path:&str)->Option<(&'static str,&'static [u8])>{match path {\n");
+    let mut arms = Vec::new();
     for dir in [root.clone(), root.join("assets")] {
         if !dir.exists() {
             continue;
@@ -23,13 +22,26 @@ fn main() {
                 .unwrap()
                 .to_string_lossy()
                 .replace('\\', "/");
-            code.push_str(&format!(
-                "{key:?}=>Some(({mime:?},include_bytes!({:?}))),\n",
+            arms.push(format!(
+                "        {key:?} => Some(({mime:?}, include_bytes!({:?}))),\n",
                 path.canonicalize().unwrap()
             ));
         }
     }
-    code.push_str("_=>None}}");
+    let code = if arms.is_empty() {
+        String::from(
+            "fn web(_path: &str) -> Option<(&'static str, &'static [u8])> {\n    None\n}\n",
+        )
+    } else {
+        let mut s = String::from(
+            "fn web(path: &str) -> Option<(&'static str, &'static [u8])> {\n    match path {\n",
+        );
+        for arm in arms {
+            s.push_str(&arm);
+        }
+        s.push_str("        _ => None,\n    }\n}\n");
+        s
+    };
     fs::write(
         PathBuf::from(env::var_os("OUT_DIR").unwrap()).join("web.rs"),
         code,
