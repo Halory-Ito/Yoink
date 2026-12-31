@@ -16,7 +16,7 @@
     <a href="https://github.com/Halory-Ito/Yoink/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Halory-Ito/Yoink/ci.yml?style=flat-square&label=CI" alt="CI" /></a>
   </p>
 
-  <p><a href="https://github.com/Halory-Ito/Yoink/releases">版本发布</a> · <a href="#快速开始">快速开始</a> · <a href="docs/plugins.md">插件协议</a> · <a href="https://github.com/Halory-Ito/Yoink/issues">问题反馈</a></p>
+  <p><a href="https://github.com/Halory-Ito/Yoink/releases">版本发布</a> · <a href="#支持平台">支持平台</a> · <a href="#快速开始">快速开始</a> · <a href="docs/plugins.md">插件协议</a> · <a href="https://github.com/Halory-Ito/Yoink/issues">问题反馈</a></p>
 </div>
 
 Yoink 是本地运行的文件和媒体下载工具。命令行、Web 界面和桌面端共用 Rust 下载引擎与 SQLite 任务队列。浏览器扩展可将当前页面或链接发送到本机下载。
@@ -26,9 +26,19 @@ Yoink 是本地运行的文件和媒体下载工具。命令行、Web 界面和�
 - **文件下载**：HTTP(S) 直链支持断点续传、自动重试、限速、同名文件编号和 SHA-256 校验。
 - **媒体解析**：通过 yt-dlp 和 gallery-dl 解析 YouTube、Bilibili、X、Pixiv 等站点的链接，支持选择视频清晰度、下载图集和使用 FFmpeg 合并音视频。
 - **任务管理**：支持批量入队、并发下载、暂停、恢复和取消。可查看实时进度、传输速率及历史记录。
-- **账号与插件**：可为不同站点配置登录凭据，按需导入收藏。仓库提供 [8 个可选插件](plugins/README.md)，覆盖抖音、小红书、快手、微博、Threads、GitHub、Spotify 和通用网页。
+- **账号与插件**：可为不同站点配置登录凭据，按需导入收藏。
 
-站点可用性取决于平台规则、账号权限和解析工具版本。请仅下载有权保存的内容。
+## 支持平台
+
+| 下载方式 | 平台与资源 |
+| --- | --- |
+| `yt-dlp` | <img src="docs/platforms/youtube.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;YouTube &nbsp; · &nbsp; <img src="docs/platforms/bilibili.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;Bilibili &nbsp; · &nbsp; <img src="docs/platforms/tiktok.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;TikTok<br><img src="docs/platforms/vimeo.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;Vimeo &nbsp; · &nbsp; <img src="docs/platforms/twitch.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;Twitch &nbsp; · &nbsp; <img src="docs/platforms/niconico.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;Niconico<br><img src="docs/platforms/reddit.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;Reddit &nbsp; · &nbsp; <img src="docs/platforms/soundcloud.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;SoundCloud &nbsp; · &nbsp; <img src="docs/platforms/bandcamp.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;Bandcamp |
+| `gallery-dl` | <img src="docs/platforms/pixiv.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;Pixiv &nbsp; · &nbsp; <img src="docs/platforms/x.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;X &nbsp; · &nbsp; <img src="docs/platforms/instagram.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;Instagram &nbsp; · &nbsp; <img src="docs/platforms/pinterest.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;Pinterest<br><img src="docs/platforms/bluesky.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;Bluesky &nbsp; · &nbsp; <img src="docs/platforms/tumblr.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;Tumblr &nbsp; · &nbsp; <img src="docs/platforms/artstation.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;ArtStation &nbsp; · &nbsp; <img src="docs/platforms/deviantart.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;DeviantArt<br><img src="docs/platforms/flickr.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;Flickr &nbsp; · &nbsp; <img src="docs/platforms/danbooru.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;Danbooru &nbsp; · &nbsp; <img src="docs/platforms/yandere.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;Yande.re &nbsp; · &nbsp; <img src="docs/platforms/gelbooru.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;Gelbooru |
+| [可选插件](plugins/README.md) | <img src="docs/platforms/douyin.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;[抖音](plugins/douyin/README.md) &nbsp; · &nbsp; <img src="docs/platforms/kuaishou.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;[快手](plugins/kuaishou/README.md) &nbsp; · &nbsp; <img src="docs/platforms/xiaohongshu.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;[小红书](plugins/xiaohongshu/README.md) &nbsp; · &nbsp; <img src="docs/platforms/weibo.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;[微博](plugins/weibo/README.md)<br><img src="docs/platforms/threads.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;[Threads](plugins/threads/README.md) &nbsp; · &nbsp; <img src="docs/platforms/github.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;[GitHub](plugins/github/README.md) &nbsp; · &nbsp; <img src="docs/platforms/spotify.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;[Spotify](plugins/spotify/README.md)<br><img src="docs/platforms/wechat.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;[微信公众号](plugins/web-media/README.md) &nbsp; · &nbsp; <img src="docs/platforms/zhihu.svg" width="22" height="22" align="absmiddle" alt="" />&nbsp;[知乎](plugins/web-media/README.md) |
+
+前两组由 Yoink 自动识别，需安装对应工具。可选插件需单独注册，例如 `yoink plugin install ./plugins/github`。站点可用性取决于平台规则、账号权限和解析工具版本。请仅下载有权保存的内容。
+
+<sub>部分图标来自 [Simple Icons](https://simpleicons.org/)。</sub>
 
 ## 快速开始
 
