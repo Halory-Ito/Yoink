@@ -1,0 +1,8 @@
+# Copy to plugin.toml and set `command` to your absolute Python executable path.
+# Windows example: command = 'C:\Python313\python.exe'
+# macOS / Linux example: command = "/usr/bin/python3"
+id = "echo"
+command = "/usr/bin/python3"
+args = ["echo.py"]
+domains = ["example.org"]
+priority = 10

@@ -1,0 +1,19 @@
+[package]
+name = "yoink-download"
+version.workspace = true
+edition.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+yoink-core = { path = "../yoink-core" }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "system-proxy", "socks"] }
+tokio = { version = "1", features = ["fs", "io-util", "time"] }
+anyhow = "1"
+sha2 = "0.10"
+percent-encoding = "2"
+
+tempfile = "3.27"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt"] }
