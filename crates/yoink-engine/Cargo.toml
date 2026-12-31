@@ -1,0 +1,23 @@
+[package]
+name = "yoink-engine"
+version.workspace = true
+edition.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+yoink-plugin = { path = "../yoink-plugin" }
+yoink-core = { path = "../yoink-core" }
+yoink-download = { path = "../yoink-download" }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "signal", "sync"] }
+serde_json = "1"
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+toml = "1"
+rusqlite = { version = "0.38", features = ["bundled"] }
+url = "2"
+
+[dev-dependencies]
+tempfile = "3"
+
+
