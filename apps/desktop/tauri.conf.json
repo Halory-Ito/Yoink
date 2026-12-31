@@ -1,0 +1,21 @@
+{
+  "productName": "Yoink",
+  "version": "0.1.0",
+  "identifier": "dev.halory.yoink",
+  "build": {
+    "frontendDist": "../web/dist"
+  },
+  "app": {
+    "windows": []
+  },
+  "bundle": {
+    "active": false,
+    "targets": "all",
+    "shortDescription": "Local-first universal downloader",
+    "longDescription": "Yoink is a local-first downloader built around a shared Rust core with CLI, Web UI, Desktop app, and plugin support.",
+    "icon": [
+      "icons/128x128.png",
+      "icons/icon.ico"
+    ]
+  }
+}

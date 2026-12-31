@@ -1,0 +1,21 @@
+[package]
+name="yoink-desktop"
+version="0.1.0"
+edition="2024"
+publish=false
+
+[workspace]
+
+[build-dependencies]
+tauri-build="2"
+
+[dependencies]
+tauri={version="2",features=["tray-icon"]}
+yoink-server={path="../../crates/yoink-server"}
+tokio={version="1",features=["rt-multi-thread","sync"]}
+getrandom="0.4"
+serde_json="1"
+rfd = "0.18.0"
+
+[profile.dev]
+debug=0
