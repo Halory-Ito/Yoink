@@ -1,0 +1,16 @@
+/target/
+/apps/desktop/target/
+/apps/desktop/gen/
+node_modules/
+dist/
+.vite/
+.vite-plus/
+*.tsbuildinfo
+**/*.rs.bk
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+__pycache__/
+*.py[cod]

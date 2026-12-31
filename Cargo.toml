@@ -1,0 +1,17 @@
+[workspace]
+members = [
+    "crates/yoink-cli",
+    "crates/yoink-engine",
+    "crates/yoink-server",
+    "crates/yoink-core",
+    "crates/yoink-download",
+    "crates/yoink-plugin",
+]
+default-members = ["crates/yoink-cli"]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0-dev"
+edition = "2024"
+repository = "https://github.com/Halory-Ito/Yoink"
+publish = false

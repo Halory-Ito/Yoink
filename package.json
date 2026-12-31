@@ -1,0 +1,13 @@
+{
+  "name": "yoink",
+  "private": true,
+  "packageManager": "pnpm@12.31.0",
+  "scripts": {
+    "dev": "vp -C apps/web dev",
+    "check": "vp -C apps/web check",
+    "build": "vp -C apps/web build"
+  },
+  "devDependencies": {
+    "vite-plus": "catalog:"
+  }
+}
