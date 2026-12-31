@@ -1,0 +1,1440 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Yoink local API",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "/api/v1"
+    }
+  ],
+  "security": [
+    {
+      "bearer": []
+    }
+  ],
+  "paths": {
+    "/tasks": {
+      "get": {
+        "operationId": "listTasks",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Task"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Bearer token required"
+          },
+          "default": {
+            "description": "Request failed"
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "before",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "createTask",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/State"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Bearer token required"
+          },
+          "default": {
+            "description": "Request failed"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Input"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tasks/batch": {
+      "post": {
+        "operationId": "createTaskBatch",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/Input"
+                    }
+                  }
+                },
+                "required": [
+                  "items"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Bearer token required"
+          }
+        }
+      }
+    },
+    "/accounts": {
+      "get": {
+        "operationId": "listAccounts",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AccountSummary"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Bearer token required"
+          }
+        }
+      }
+    },
+    "/accounts/{platform}": {
+      "put": {
+        "operationId": "bindAccount",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "platform",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BindAccountInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountSummary"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Bearer token required"
+          }
+        }
+      },
+      "delete": {
+        "operationId": "unbindAccount",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "platform",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountSummary"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Bearer token required"
+          }
+        }
+      }
+    },
+    "/accounts/{platform}/verify": {
+      "post": {
+        "operationId": "verifyAccount",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "platform",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Bearer token required"
+          }
+        }
+      }
+    },
+    "/accounts/{platform}/avatar": {
+      "get": {
+        "operationId": "getAccountAvatar",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "platform",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Cached account avatar image"
+          },
+          "401": {
+            "description": "Bearer token required"
+          },
+          "404": {
+            "description": "Avatar not available"
+          }
+        }
+      }
+    },
+    "/collections/fetch": {
+      "post": {
+        "operationId": "fetchCollection",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FetchCollectionInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Bearer token required"
+          }
+        }
+      }
+    },
+    "/collections/inspect-batch": {
+      "post": {
+        "operationId": "inspectBatch",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "url": {
+                          "type": "string"
+                        },
+                        "plugin": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "url"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "items"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Bearer token required"
+          }
+        }
+      }
+    },
+    "/tasks/{id}": {
+      "get": {
+        "operationId": "getTask",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Task"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Bearer token required"
+          },
+          "default": {
+            "description": "Request failed"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "cancelTask",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/State"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Bearer token required"
+          },
+          "default": {
+            "description": "Request failed"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/tasks/{id}/pause": {
+      "post": {
+        "operationId": "pauseTask",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/State"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Bearer token required"
+          },
+          "default": {
+            "description": "Request failed"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/tasks/{id}/resume": {
+      "post": {
+        "operationId": "resumeTask",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/State"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Bearer token required"
+          },
+          "default": {
+            "description": "Request failed"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/history": {
+      "delete": {
+        "operationId": "clearHistory",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Bearer token required"
+          }
+        }
+      }
+    },
+    "/tasks/{id}/record": {
+      "delete": {
+        "operationId": "deleteTaskRecord",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Bearer token required"
+          }
+        }
+      }
+    },
+    "/tasks/{id}/open": {
+      "post": {
+        "operationId": "openTaskArtifact",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Bearer token required"
+          }
+        }
+      }
+    },
+    "/tasks/{id}/reveal": {
+      "post": {
+        "operationId": "revealTaskArtifact",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Bearer token required"
+          }
+        }
+      }
+    },
+    "/tasks/{id}/thumbnail": {
+      "get": {
+        "operationId": "getTaskThumbnail",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Cover thumbnail image bytes (image/jpeg, image/png, image/webp, or image/gif)"
+          },
+          "401": {
+            "description": "Bearer token required"
+          },
+          "404": {
+            "description": "No thumbnail available for task"
+          }
+        }
+      }
+    },
+    "/plugins": {
+      "get": {
+        "operationId": "plugins",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Bearer token required"
+          },
+          "default": {
+            "description": "Request failed"
+          }
+        }
+      }
+    },
+    "/plugins/details": {
+      "get": {
+        "operationId": "pluginDetails",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PluginDetail"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Bearer token required"
+          },
+          "default": {
+            "description": "Request failed"
+          }
+        }
+      }
+    },
+    "/plugins/install": {
+      "post": {
+        "operationId": "installPlugin",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PluginInstallInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PluginDetail"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Bearer token required"
+          },
+          "default": {
+            "description": "Request failed"
+          }
+        }
+      }
+    },
+    "/plugins/reload": {
+      "post": {
+        "operationId": "reloadPlugins",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PluginDetail"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Bearer token required"
+          },
+          "default": {
+            "description": "Request failed"
+          }
+        }
+      }
+    },
+    "/plugins/{id}": {
+      "delete": {
+        "operationId": "removePlugin",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "401": {
+            "description": "Bearer token required"
+          }
+        }
+      }
+    },
+    "/deps/install": {
+      "post": {
+        "operationId": "installDeps",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DepsInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatusReport"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Bearer token required"
+          },
+          "409": {
+            "description": "Operation already in progress"
+          }
+        }
+      }
+    },
+    "/deps/update": {
+      "post": {
+        "operationId": "updateDeps",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DepsInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatusReport"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Bearer token required"
+          },
+          "409": {
+            "description": "Operation already in progress"
+          }
+        }
+      }
+    },
+    "/window": {
+      "get": {
+        "operationId": "getWindowState",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WindowState"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Bearer token required"
+          }
+        }
+      },
+      "post": {
+        "operationId": "controlWindow",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WindowInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WindowState"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Bearer token required"
+          },
+          "404": {
+            "description": "Desktop window unavailable"
+          }
+        }
+      }
+    },
+    "/status": {
+      "get": {
+        "operationId": "status",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatusReport"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Bearer token required"
+          },
+          "default": {
+            "description": "Request failed"
+          }
+        }
+      }
+    },
+    "/status/probe": {
+      "post": {
+        "operationId": "probeStatus",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ProbeResult"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Bearer token required"
+          },
+          "default": {
+            "description": "Request failed"
+          }
+        }
+      }
+    },
+    "/fonts": {
+      "get": {
+        "operationId": "fonts",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SystemFont"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Bearer token required"
+          },
+          "default": {
+            "description": "Request failed"
+          }
+        }
+      }
+    },
+    "/config": {
+      "get": {
+        "operationId": "config",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Config"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Bearer token required"
+          },
+          "default": {
+            "description": "Request failed"
+          }
+        }
+      },
+      "put": {
+        "operationId": "updateConfig",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Config"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Config"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Bearer token required"
+          },
+          "default": {
+            "description": "Request failed"
+          }
+        }
+      }
+    },
+    "/preferences": {
+      "get": {
+        "operationId": "preferences",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UiPreferences"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Bearer token required"
+          },
+          "default": {
+            "description": "Request failed"
+          }
+        }
+      },
+      "put": {
+        "operationId": "updatePreferences",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UiPreferences"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UiPreferences"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Bearer token required"
+          },
+          "default": {
+            "description": "Request failed"
+          }
+        }
+      }
+    },
+    "/resolve": {
+      "post": {
+        "operationId": "resolve",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Bearer token required"
+          },
+          "default": {
+            "description": "Request failed"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Input"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/events": {
+      "get": {
+        "operationId": "events",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/event-stream": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Bearer token required"
+          },
+          "default": {
+            "description": "Request failed"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "Input": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "plugin": {
+            "type": "string"
+          },
+          "quality": {
+            "type": "string"
+          },
+          "directory": {
+            "type": "string"
+          },
+          "audio_only": {
+            "type": "boolean"
+          },
+          "subtitles": {
+            "type": "boolean"
+          },
+          "thumbnail": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "additionalProperties": false
+      },
+      "State": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "state": {
+            "type": "string"
+          }
+        }
+      },
+      "PluginDetail": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "builtin",
+              "external"
+            ]
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "builtin",
+              "registered",
+              "env"
+            ]
+          },
+          "domains": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "priority": {
+            "type": "integer"
+          }
+        }
+      },
+      "Config": {
+        "type": "object",
+        "properties": {
+          "directory": {
+            "type": "string"
+          },
+          "quality": {
+            "type": "string"
+          },
+          "retries": {
+            "type": "integer"
+          },
+          "concurrency": {
+            "type": "integer"
+          },
+          "proxy": {
+            "type": "string"
+          },
+          "video_cookies": {
+            "type": "string"
+          },
+          "gallery_config": {
+            "type": "string"
+          },
+          "rate_limit_kbps": {
+            "type": "integer"
+          },
+          "output_template": {
+            "type": "string"
+          },
+          "port": {
+            "type": "integer"
+          }
+        }
+      },
+      "UiPreferences": {
+        "type": "object",
+        "properties": {
+          "language": {
+            "type": "string"
+          },
+          "mode": {
+            "type": "string"
+          },
+          "brand": {
+            "type": "string"
+          },
+          "radius": {
+            "type": "string"
+          },
+          "font": {
+            "type": "string"
+          },
+          "scale": {
+            "type": "integer"
+          },
+          "notifications": {
+            "type": "boolean"
+          },
+          "nativeTitlebar": {
+            "type": "boolean"
+          },
+          "askSavePath": {
+            "type": "boolean"
+          },
+          "watchClipboard": {
+            "type": "boolean"
+          }
+        }
+      },
+      "StatusReport": {
+        "type": "object",
+        "properties": {
+          "tools": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "platforms": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      },
+      "ProbeResult": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "reachable": {
+            "type": "boolean"
+          },
+          "latency_ms": {
+            "type": "integer"
+          },
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "SystemFont": {
+        "type": "object",
+        "properties": {
+          "family": {
+            "type": "string"
+          },
+          "localized": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "PluginInstallInput": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false
+      },
+      "DepsInput": {
+        "type": "object",
+        "properties": {
+          "names": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "WindowInput": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "minimize",
+              "toggle_maximize",
+              "close",
+              "drag",
+              "decorations",
+              "pick_directory",
+              "pick_file"
+            ]
+          },
+          "value": {
+            "type": "boolean"
+          },
+          "path": {
+            "type": "string"
+          },
+          "extensions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "additionalProperties": false
+      },
+      "WindowState": {
+        "type": "object",
+        "properties": {
+          "supported": {
+            "type": "boolean"
+          },
+          "maximized": {
+            "type": "boolean"
+          },
+          "decorations": {
+            "type": "boolean"
+          },
+          "path": {
+            "type": "string"
+          }
+        }
+      },
+      "AccountSummary": {
+        "type": "object",
+        "properties": {
+          "platform": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "plugin": {
+            "type": "string"
+          },
+          "bound": {
+            "type": "boolean"
+          },
+          "auth_kind": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "handle": {
+            "type": "string"
+          },
+          "has_avatar": {
+            "type": "boolean"
+          }
+        }
+      },
+      "BindAccountInput": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "browser",
+              "cookies_file",
+              "cookie_text",
+              "pixiv_token",
+              "gallery_config"
+            ]
+          },
+          "browser": {
+            "type": "string"
+          },
+          "profile": {
+            "type": "string"
+          },
+          "file_path": {
+            "type": "string"
+          },
+          "secret": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "handle": {
+            "type": "string"
+          },
+          "has_avatar": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "kind"
+        ],
+        "additionalProperties": false
+      },
+      "FetchCollectionInput": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "platform": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "additionalProperties": false
+      },
+      "Task": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "state": {
+            "type": "string"
+          },
+          "updated_utc": {
+            "type": "string"
+          },
+          "host": {
+            "type": "string"
+          },
+          "result": {}
+        }
+      }
+    }
+  }
+}
