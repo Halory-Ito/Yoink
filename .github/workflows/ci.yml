@@ -1,0 +1,48 @@
+name: CI
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: voidzero-dev/setup-vp@v1.23.2
+        with:
+          node-version: "26"
+          run-install: false
+      - run: vp install --frozen-lockfile
+      - run: vp run check
+      - run: vp -C apps/web test --run
+      - run: vp run build
+      - run: python3 scripts/package-extension.py --check
+
+  check:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: rustup component add rustfmt clippy
+      - run: cargo fmt --all --check
+      - run: cargo fmt --manifest-path apps/desktop/Cargo.toml --check
+      - run: cargo clippy --locked --workspace --all-targets -- -D warnings
+      - run: cargo test --locked --workspace
+      - run: cargo build --locked -p yoink-cli
+      - run: python scripts/test-queue.py
+      - run: python scripts/test-api.py
+      - name: Run bundled JSON-RPC plugin tests
+        shell: python
+        run: |
+          import subprocess, sys
+          from pathlib import Path
+          for test_file in sorted(Path("plugins").glob("*/test_*.py")):
+              print(f"Running {test_file}...")
+              subprocess.run([sys.executable, str(test_file)], check=True)
