@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Yoink!</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="mark" aria-hidden="true">↓</span>
+        <strong>Yoink!</strong>
+      </div>
+      <div class="top-actions">
+        <button id="open-web-btn" type="button" class="icon-btn" title="打开 Yoink 网页端" hidden>
+          ↗
+        </button>
+        <button id="settings-btn" type="button" class="icon-btn" title="连接设置">
+          ⚙
+        </button>
+      </div>
+    </header>
+
+    <section id="setup-view" class="panel" hidden>
+      <h1>连接本地 Yoink 服务</h1>
+      <p class="hint">仅支持连接本机服务，令牌只保存在当前浏览器本地存储。</p>
+      <form id="setup-form" class="stack" autocomplete="off">
+        <label class="label" for="server-input">本地服务地址</label>
+        <input
+          id="server-input"
+          type="url"
+          required
+          placeholder="http://127.0.0.1:7890"
+          autocomplete="off"
+        />
+        <label class="label" for="token-input">访问令牌 (YOINK_TOKEN)</label>
+        <input
+          id="token-input"
+          type="password"
+          required
+          placeholder="输入访问令牌"
+          autocomplete="off"
+        />
+        <p id="setup-error" class="alert" role="alert" hidden></p>
+        <div class="row">
+          <button id="save-btn" type="submit" class="primary grow">连接并保存</button>
+          <button id="disconnect-btn" type="button" class="secondary" hidden>断开</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="main-view" class="panel" hidden>
+      <form id="download-form" class="stack" autocomplete="off">
+        <label class="label" for="url-input">当前页面或下载链接</label>
+        <input
+          id="url-input"
+          type="url"
+          required
+          placeholder="https://..."
+          autocomplete="off"
+        />
+        <div class="row wrap">
+          <div class="pills" role="group" aria-label="质量">
+            <button type="button" class="pill" data-quality="best" aria-pressed="true">最佳</button>
+            <button type="button" class="pill" data-quality="1080p" aria-pressed="false">1080p</button>
+            <button type="button" class="pill" data-quality="720p" aria-pressed="false">720p</button>
+          </div>
+          <select id="plugin-select" aria-label="下载插件" class="select">
+            <option value="">自动路由</option>
+          </select>
+        </div>
+        <div class="row">
+          <button id="resolve-btn" type="button" class="secondary">解析链接</button>
+          <button id="send-btn" type="submit" class="primary grow">发送到 Yoink</button>
+        </div>
+      </form>
+
+      <div id="preview-box" class="box" hidden></div>
+      <p id="status-msg" class="status" role="status" hidden></p>
+      <p id="error-msg" class="alert" role="alert" hidden></p>
+
+      <div class="recent">
+        <div class="row between">
+          <h2>最近任务</h2>
+          <button id="refresh-btn" type="button" class="text-btn">刷新</button>
+        </div>
+        <ul id="task-list" class="task-list"></ul>
+        <p id="task-empty" class="hint" hidden>暂无下载任务</p>
+      </div>
+    </section>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
